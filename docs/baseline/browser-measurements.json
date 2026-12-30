@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "build": "Vite production build served locally by the Node.js game server",
+    "node": "24.24.0",
+    "operatingSystem": "Windows",
+    "processor": "AMD Ryzen 7 6800H",
+    "viewport": { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+    "port": 18788,
+    "runCount": 1
+  },
+  "method": [
+    "Launch headless Chromium with default GPU selection and browser audio output muted.",
+    "In a fresh context, record navigation time until the game populates the player name input.",
+    "Click Play solo, wait for the free vehicle to become selectable, then deploy and wait for the named HUD.",
+    "Hold W and Shift until the nitro bar reaches less than 98% and release those keys.",
+    "Sample requestAnimationFrame interval timings and Long Task entries for six seconds with the vehicle deployed.",
+    "Repeat menu and deployment in a fresh portrait context with touch emulation for screenshot inspection."
+  ],
+  "limitations": [
+    "Browser action timings include automation scheduling overhead.",
+    "The frame sample covers one run on this hardware and uses an unseeded solo match on Scrapyard.",
+    "A portrait emulation is a layout check and does not measure phone performance."
+  ],
+  "browserArgs": "default graphics configuration",
+  "desktop": {
+    "actionMilliseconds": {
+      "soloClickToShop": 531,
+      "vehicleClickToHUD": 129
+    },
+    "browser": "149.0.7827.55",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "timing": {
+      "initializedMenuMs": 724,
+      "domContentLoadedMs": 720,
+      "runtimeResources": [
+        {
+          "file": "index-zN8bcbc3.js",
+          "rawBodyBytes": 838395,
+          "encodedBodyBytes": 838395
+        },
+        {
+          "file": "index-DR8l5nmK.css",
+          "rawBodyBytes": 24530,
+          "encodedBodyBytes": 24530
+        }
+      ]
+    },
+    "samples": {
+      "intervalCount": 360,
+      "observedDurationMs": 6010,
+      "frameIntervalP50Ms": 16.7,
+      "frameIntervalP95Ms": 16.8,
+      "worstFrameIntervalMs": 17.1,
+      "framesOver33Ms": 0,
+      "longTasks": 0,
+      "playerStillDriving": true
+    },
+    "browserWarnings": []
+  },
+  "mobileViewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "cssWidth": 403,
+    "touchPoints": 1,
+    "allHudDescendantButtonsIncludingHidden": [
+      "Laugh emote (key 1)",
+      "Angry emote (key 2)",
+      "Nice one emote (key 3)",
+      "Dead emote (key 4)",
+      "Mute sound",
+      "Leave",
+      "FREE · BeetleHealth 55 · Speed 25 · Damage 50",
+      "225 · MinibusNeed 225 more coins",
+      "150 · PickupNeed 150 more coins",
+      "500 · SportscarNeed 500 more coins",
+      "1750 · TruckNeed 1750 more coins",
+      "2000 · TankNeed 2000 more coins"
+    ]
+  }
+}

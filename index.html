@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CarNage: a demolition derby arena. Ram rivals with your spiked bumper, earn coins, buy bigger vehicles. Play solo or online with friends."
+    />
+    <meta property="og:title" content="CarNage 2.0" />
+    <meta
+      property="og:description"
+      content="A demolition derby arena you can play solo or online with friends."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>CarNage 2.0</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="m-0 h-dvh w-screen overflow-hidden bg-neutral-950 font-sans text-white select-none">
+    <canvas id="arena" class="block h-full w-full" aria-label="Arena view"></canvas>
+
+    <div id="hud" class="hidden">
+      <div
+        id="damage-flash"
+        class="pointer-events-none absolute inset-0 opacity-0 shadow-[inset_0_0_9rem_3rem_rgb(220_38_38)]"
+        aria-hidden="true"
+      ></div>
+      <div
+        id="nameplates"
+        class="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      ></div>
+      <div
+        id="popups"
+        class="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      ></div>
+
+      <div class="pointer-events-none absolute inset-0 text-shadow-lg">
+        <div
+          id="coins-panel"
+          class="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-black/35 py-1 pr-4 pl-1"
+        >
+          <span
+            class="grid size-9 place-items-center rounded-full border-2 border-amber-200 bg-amber-500 text-lg font-black text-amber-950"
+            aria-hidden="true"
+            >C</span
+          >
+          <span class="sr-only">Coins</span>
+          <output id="coins" class="text-xl font-extrabold text-amber-300 tabular-nums">0</output>
+        </div>
+
+        <ul
+          id="killfeed"
+          class="absolute top-16 left-3 m-0 list-none space-y-1 p-0 text-sm font-bold sm:text-base"
+          aria-live="polite"
+        ></ul>
+
+        <div
+          id="match-status"
+          class="absolute top-3 left-1/2 flex -translate-x-1/2 flex-col items-center rounded-lg bg-black/35 px-4 py-1"
+        >
+          <output id="clock" class="text-2xl font-extrabold tabular-nums" aria-label="Time left"
+            >3:00</output
+          >
+          <span
+            id="map-name"
+            class="text-xs font-bold tracking-wide text-neutral-200 uppercase"
+          ></span>
+          <span
+            id="room-label"
+            class="pointer-events-auto text-xs text-neutral-200 select-text"
+          ></span>
+        </div>
+
+        <ol
+          id="leaderboard"
+          class="absolute top-3 right-3 m-0 w-44 list-none space-y-1 p-0 text-sm font-bold sm:w-64 sm:text-base"
+          aria-label="Leaderboard"
+        ></ol>
+
+        <p
+          id="banner"
+          class="absolute inset-x-0 top-1/4 m-0 text-center text-3xl font-black tracking-wide uppercase opacity-0 sm:text-5xl"
+          aria-live="polite"
+        ></p>
+
+        <div
+          id="driver-status"
+          class="absolute inset-x-0 bottom-4 flex flex-col items-center gap-1.5"
+        >
+          <ul id="effects" class="m-0 flex list-none gap-2 p-0 text-sm font-bold"></ul>
+          <div id="health" class="flex gap-0.5" role="img"></div>
+          <div
+            id="nitro"
+            class="h-2 w-40 overflow-hidden rounded-full bg-black/50"
+            role="img"
+            aria-label="Nitro"
+          >
+            <div id="nitro-level" class="h-full w-full origin-left bg-sky-400"></div>
+          </div>
+          <div id="player-name" class="text-base font-extrabold"></div>
+        </div>
+
+        <p class="absolute bottom-4 left-3 m-0 hidden text-xs leading-5 text-neutral-200 sm:block">
+          <kbd class="font-mono font-bold">WASD</kbd> drive ·
+          <kbd class="font-mono font-bold">Shift</kbd> nitro ·
+          <kbd class="font-mono font-bold">C</kbd> handbrake ·
+          <kbd class="font-mono font-bold">1-4</kbd> emotes ·
+          <kbd class="font-mono font-bold">Esc</kbd> menu
+        </p>
+      </div>
+
+      <div id="hud-actions" class="absolute right-3 bottom-4 flex items-center gap-1.5">
+        <div id="emote-bar" class="flex gap-1.5"></div>
+        <button
+          id="mute"
+          type="button"
+          class="grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-black/45 text-lg text-white hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-amber-400"
+          aria-label="Mute sound"
+          aria-pressed="false"
+        >
+          🔊
+        </button>
+        <button
+          id="leave"
+          type="button"
+          class="h-10 cursor-pointer rounded-full border-0 bg-black/45 px-4 text-sm font-bold text-white hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-amber-400"
+        >
+          Leave
+        </button>
+      </div>
+
+      <section
+        id="shop"
+        class="absolute inset-0 hidden flex-col items-center justify-center gap-4 overflow-y-auto bg-black/70 p-4"
+        aria-labelledby="shop-headline"
+      >
+        <h2 id="shop-headline" class="m-0 text-center text-2xl font-bold sm:text-3xl"></h2>
+        <p id="shop-hint" class="m-0 text-center text-sm text-neutral-300"></p>
+        <div id="shop-tiles" class="grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3"></div>
+        <p class="m-0 max-w-2xl text-center text-sm text-neutral-300">
+          Drive with <kbd class="rounded bg-white/15 px-1.5 py-0.5 font-mono">W A S D</kbd> or the
+          arrow keys. Hold <kbd class="rounded bg-white/15 px-1.5 py-0.5 font-mono">Shift</kbd> or
+          <kbd class="rounded bg-white/15 px-1.5 py-0.5 font-mono">Space</kbd> for nitro and
+          <kbd class="rounded bg-white/15 px-1.5 py-0.5 font-mono">C</kbd> to slide. Hit rivals with
+          your spiked bumper, grab purple crates for power-ups, and stay out of the glowing pits.
+        </p>
+      </section>
+
+      <section
+        id="podium"
+        class="absolute inset-0 hidden flex-col items-center justify-center gap-4 bg-black/75 p-4"
+        aria-labelledby="podium-headline"
+      >
+        <h2 id="podium-headline" class="m-0 text-3xl font-black uppercase sm:text-5xl">
+          Round over
+        </h2>
+        <ol
+          id="podium-places"
+          class="m-0 min-h-0 w-full max-w-md list-none space-y-2 overflow-y-auto p-0 text-lg font-bold"
+        ></ol>
+        <p
+          id="podium-performance"
+          class="m-0 text-center text-sm font-bold text-amber-200"
+          hidden
+        ></p>
+        <p id="podium-next" class="m-0 text-neutral-300" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <main
+      id="menu"
+      class="absolute inset-0 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto p-4 sm:gap-4"
+    >
+      <div class="menu-brand text-center">
+        <h1
+          class="m-0 text-[clamp(2.8rem,10vh,5.7rem)] font-black text-amber-400 italic text-shadow-lg"
+        >
+          CarNage<span aria-hidden="true">2.0</span>
+        </h1>
+        <p class="m-0 mt-1 text-sm font-bold tracking-widest text-neutral-200 uppercase">
+          Demolition derby
+        </p>
+        <p id="career-summary" class="m-0 mt-1 text-xs font-bold text-amber-200" hidden></p>
+      </div>
+
+      <form id="menu-form" class="flex w-full max-w-sm flex-col gap-3" novalidate>
+        <label class="flex flex-col gap-1 text-sm font-bold">
+          Your name
+          <input
+            id="name-input"
+            type="text"
+            maxlength="16"
+            autocomplete="nickname"
+            spellcheck="false"
+            class="rounded-lg border-2 border-white/20 bg-black/60 px-3 py-2 text-lg font-normal text-white select-text focus:border-amber-400 focus:outline-none"
+          />
+        </label>
+
+        <button
+          type="submit"
+          data-action="solo"
+          class="cursor-pointer rounded-lg border-0 bg-amber-500 px-4 py-3 text-lg font-extrabold text-amber-950 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60"
+        >
+          Play solo
+        </button>
+        <button
+          type="button"
+          data-action="practice"
+          class="cursor-pointer rounded-lg border border-white/25 bg-black/40 px-4 py-2 font-bold text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-amber-400 disabled:cursor-wait disabled:opacity-60"
+        >
+          Practice driving
+        </button>
+        <button
+          type="button"
+          data-action="quick"
+          class="cursor-pointer rounded-lg border-0 bg-teal-600 px-4 py-3 text-lg font-extrabold text-white hover:bg-teal-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60"
+        >
+          Quick play online
+        </button>
+
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-2 border-white/20 p-3">
+          <legend class="px-1 text-sm font-bold">Private room</legend>
+          <label class="flex cursor-pointer items-center gap-2 text-sm">
+            <input id="with-bots" type="checkbox" checked class="size-4 accent-amber-500" />
+            Fill empty seats with bots
+          </label>
+          <button
+            type="button"
+            data-action="create"
+            class="cursor-pointer rounded-lg border-0 bg-white/15 px-4 py-2 font-bold text-white hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-amber-400 disabled:cursor-wait disabled:opacity-60"
+          >
+            Create a private room
+          </button>
+          <div class="flex gap-2">
+            <label class="sr-only" for="code-input">Room code</label>
+            <input
+              id="code-input"
+              type="text"
+              maxlength="5"
+              placeholder="Room code"
+              autocomplete="off"
+              spellcheck="false"
+              class="min-w-0 flex-1 rounded-lg border-2 border-white/20 bg-black/60 px-3 py-2 font-mono tracking-widest text-white uppercase select-text placeholder:font-sans placeholder:tracking-normal placeholder:normal-case focus:border-amber-400 focus:outline-none"
+            />
+            <button
+              type="button"
+              data-action="join"
+              class="cursor-pointer rounded-lg border-0 bg-white/15 px-4 py-2 font-bold text-white hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-amber-400 disabled:cursor-wait disabled:opacity-60"
+            >
+              Join
+            </button>
+          </div>
+        </fieldset>
+
+        <p id="menu-status" class="m-0 min-h-6 text-center text-sm" role="status"></p>
+      </form>
+    </main>
+
+    <p
+      id="fatal"
+      class="absolute inset-0 m-0 hidden place-items-center bg-neutral-950 p-8 text-center text-lg"
+      role="alert"
+    ></p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

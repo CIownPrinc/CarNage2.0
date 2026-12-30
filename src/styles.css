@@ -1,0 +1,147 @@
+@import 'tailwindcss' source(none);
+@source '../index.html';
+@source './';
+
+:root {
+  color-scheme: dark;
+}
+
+#menu {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgb(17 26 31 / 0.78), rgb(8 14 19 / 0.96) 75%),
+    rgb(10 15 19 / 0.37);
+}
+
+.menu-brand h1 {
+  letter-spacing: -0.078em;
+  line-height: 0.95;
+}
+
+.menu-brand h1 span {
+  display: inline-block;
+  margin-left: 0.42em;
+  border-bottom: 3px solid currentColor;
+  font-size: 0.31em;
+  letter-spacing: 0.01em;
+  vertical-align: top;
+}
+
+#match-status,
+#coins-panel,
+#leaderboard li {
+  border: 1px solid rgb(225 234 238 / 0.15);
+  background-color: rgb(14 24 30 / 0.88);
+}
+
+#leaderboard li {
+  padding-block: 0.14rem;
+}
+
+#banner {
+  right: max(9rem, 19%);
+  left: max(9rem, 19%);
+  top: 27%;
+  font-size: clamp(1.25rem, 4.4vw, 3.1rem);
+}
+
+@media (max-width: 600px) {
+  #leaderboard {
+    width: min(8.75rem, 38vw);
+    font-size: 0.7rem;
+  }
+
+  #match-status {
+    left: 31%;
+    max-width: 7.4rem;
+    padding-inline: 0.4rem;
+  }
+
+  #match-status output {
+    font-size: 1.1rem;
+  }
+
+  #killfeed {
+    top: 6.4rem;
+    max-width: 52%;
+    font-size: 0.72rem;
+  }
+
+  #driver-status {
+    bottom: 4.1rem;
+  }
+
+  #banner {
+    right: 1rem;
+    left: 1rem;
+    top: 31%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #banner,
+  #damage-flash {
+    scale: none;
+  }
+
+  #banner.animate-banner {
+    animation-name: banner-fade;
+  }
+
+  #damage-flash.animate-flash {
+    animation: none;
+  }
+}
+
+@keyframes banner-fade {
+  10%,
+  80% {
+    opacity: 1;
+  }
+}
+
+/* Tailwind has no built-in keyframes for these three HUD animations. */
+@theme {
+  --animate-float-up: float-up 1.1s ease-out forwards;
+  --animate-banner: banner 2.6s ease-out forwards;
+  --animate-flash: flash 0.45s ease-out forwards;
+
+  @keyframes float-up {
+    from {
+      opacity: 1;
+      translate: -50% 0;
+    }
+    to {
+      opacity: 0;
+      translate: -50% -3.5rem;
+    }
+  }
+
+  @keyframes banner {
+    0% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    12% {
+      opacity: 1;
+      scale: 1.08;
+    }
+    20% {
+      scale: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes flash {
+    from {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}

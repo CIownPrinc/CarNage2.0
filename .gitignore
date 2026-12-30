@@ -1,0 +1,49 @@
+# --- Secrets and local configuration: never commit these ---
+# Environment files hold the server's settings and, one day, may hold keys.
+# Only .env.example, which contains no real values, belongs in the repository.
+.env
+.env.*
+!.env.example
+
+# Private keys, certificates, and credential files of any kind.
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+*.keystore
+credentials.json
+service-account*.json
+secrets.*
+.npmrc
+.netrc
+
+# --- Dependencies and build output ---
+node_modules/
+dist/
+dist-server/
+.vite/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# --- Logs and crash dumps (can contain player addresses) ---
+*.log
+logs/
+npm-debug.log*
+pnpm-debug.log*
+*.dump
+*.heapsnapshot
+
+# --- Editors, operating systems, and tools ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/

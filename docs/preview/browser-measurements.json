@@ -1,0 +1,56 @@
+{
+  "method": "Windows production build, full headless Chromium, fresh context, one unseeded Scrapyard run. Observed six seconds of animation-frame intervals after brief nitro input. Startup action times include browser automation overhead. A one-run comparison is directional.",
+  "desktop": {
+    "browser": "149.0.7827.55",
+    "viewport": "1280x720 at DPR 1",
+    "resourceDelivery": "Loopback production server, no transfer compression applied",
+    "soloClickToNamedHudMs": 1405,
+    "passedThroughShop": false,
+    "graphics": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "menuReadyMs": 2443,
+    "resources": [
+      {
+        "path": "/assets/index-C6sPN8Mv.js",
+        "encodedBodyBytes": 931735
+      },
+      {
+        "path": "/assets/index-B4CbDRry.css",
+        "encodedBodyBytes": 25982
+      },
+      {
+        "path": "/models/derby-compact.glb",
+        "encodedBodyBytes": 397212
+      },
+      {
+        "path": "/models/derby-heavy-pickup.glb",
+        "encodedBodyBytes": 373796
+      },
+      {
+        "path": "/models/derby-interceptor.glb",
+        "encodedBodyBytes": 249348
+      }
+    ],
+    "sample": {
+      "durationMs": 6023,
+      "intervals": 361,
+      "p50FrameIntervalMs": 16.7,
+      "p95FrameIntervalMs": 16.9,
+      "worstFrameIntervalMs": 19.1,
+      "intervalsAtOrAbove33Ms": 0,
+      "longTasks": 0,
+      "playerStillDriving": true
+    }
+  },
+  "compactMenu": {
+    "height": 540,
+    "wordmark": {
+      "top": 16,
+      "bottom": 67
+    },
+    "lastControl": {
+      "top": 489,
+      "bottom": 533
+    },
+    "menuScrollHeight": 599
+  }
+}
